@@ -77,7 +77,7 @@ python make_figure.py
 
 If you use this code, please cite:
 
-N. Ifada, D. P. Rahardika, O. Aliansyah, A. Kurniawati, F. A. Mufarroha, S. Wahyuni, D. A. Dewi, I. A. Siradjuddin, EN-NBCF: Expected-value neighborhood naïve Bayes collaborative filtering with
+N. Ifada, D.P. Rahardika, O. Aliansyah, A. Kurniawati, F.A. Mufarroha, S. Wahyuni, D.A. Dewi, I.A. Siradjuddin, EN-NBCF: Expected-value neighborhood naïve Bayes collaborative filtering with
 improved triangle and rating-preference similarity measures for rating prediction,
 MethodsX (submitted).
 
