@@ -34,11 +34,15 @@ LICENSE                 MIT license
 
 ## Setup
 
-Python 3.9 or later:
+Python 3.9 or later. Get the code and install the packages:
 
 ```
+git clone https://github.com/nifada/EN-NBCF.git
+cd EN-NBCF
 pip install -r requirements.txt
 ```
+
+(Or use Code → Download ZIP on GitHub, unzip it, and open a terminal in that folder.)
 
 Download MovieLens-100K from https://grouplens.org/datasets/movielens/100k/ and unzip it so
 that `data/ml-100k/u.data` exists. The data are not included here, following the MovieLens
@@ -46,12 +50,51 @@ license.
 
 ## Running
 
+Run these commands from the repository folder:
+
 ```
-python tests/test_reference.py                        # a few seconds
-python run_experiments.py --data data/ml-100k/u.data  # about 3 minutes
-python make_tables.py
-python make_figure.py
+python tests/test_reference.py                                             # a few seconds
+python run_experiments.py --data data/ml-100k/u.data --out results_check   # about 3 minutes
+python make_tables.py --res results_check
+python make_figure.py --res results_check
 ```
+
+`run_experiments.py` saves one file per fold (`fold1.npz` ... `fold5.npz`) with the MAE and
+RMSE of every measure, K and rule, on the validation and on the test ratings, and
+`info.json` with the settings. `make_tables.py` prints Tables 5 and 6 and the paired
+t-tests and saves them in `tables.md`. `make_figure.py` saves Fig. 2 as
+`fig2_heatmap_rmse.png` and `.pdf`. No GPU is needed.
+
+## Reproducing the reported results
+
+`results/` holds the results reported in the article. Writing the new run to
+`results_check/` keeps them, so the two can be compared:
+
+```
+python -c "import numpy as np; print(max(abs(np.load(f'results/fold{k}.npz')[n] - np.load(f'results_check/fold{k}.npz')[n]).max() for k in range(1, 6) for n in np.load(f'results/fold{k}.npz').files))"
+```
+
+The printed value should be below 1e-4, and `results_check/tables.md` should be identical
+to `results/tables.md`. The splits are fixed in `splits/ml100k_folds.csv`, so no other
+randomness is involved.
+
+On a different machine, a few per-fold values may differ below 1e-4, because similarities
+and log-likelihoods are stored as float32 and the order of floating-point additions
+depends on the processor. The chosen K and all values in Tables 5 and 6 are unaffected
+(checked on Google Colab).
+
+### Google Colab
+
+The same steps run in Google Colab. Start each shell command with `!` and use
+`%cd EN-NBCF` instead of `cd EN-NBCF`. To get the data:
+
+```
+!curl -L -o ml-100k.zip https://files.grouplens.org/datasets/movielens/ml-100k.zip
+!mkdir -p data && unzip -o -q ml-100k.zip -d data
+```
+
+If the download fails, download `ml-100k.zip` on your computer and upload it with
+`from google.colab import files; files.upload()`.
 
 ## Settings
 
