@@ -65,9 +65,9 @@ RMSE of every measure, K and rule, on the validation and on the test ratings, an
 t-tests and saves them in `tables.md`. `make_figure.py` saves Fig. 2 as
 `fig2_heatmap_rmse.png` and `.pdf`. No GPU is needed.
 
-## Reproducing the reported results
+## Reproducing the validation outputs
 
-`results/` holds the results reported in the article. Writing the new run to
+`results/` holds the validation outputs reported in the article. Writing the new run to
 `results_check/` keeps them, so the two can be compared:
 
 ```
@@ -127,7 +127,7 @@ neighborhoods, about 40–50 users.
 
 If you use this code, please cite:
 
-N. Ifada, D.P. Rahardika, O. Aliansyah, A. Kurniawati, F.A. Mufarroha, S. Wahyuni, D.A. Dewi, I.A. Siradjuddin, EN-NBCF: Expected-value neighborhood naïve Bayes collaborative filtering with
+N. Ifada, O. Aliansyah, D.P. Rahardika,  F.A. Mufarroha, A. Kurniawati, S. Wahyuni, D.A. Dewi, I.A. Siradjuddin, EN-NBCF: Expected-value neighborhood naïve Bayes collaborative filtering with
 improved triangle and rating-preference similarity measures for rating prediction,
 MethodsX (submitted).
 
