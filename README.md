@@ -7,8 +7,8 @@ prediction* (MethodsX).
 EN-NBCF extends naïve Bayes collaborative filtering (NBCF) and neighborhood NBCF (N-NBCF)
 in two ways:
 
-- the neighbors are chosen with ITR or IPWR, two similarity measures that work better than
-  PCC and ACos when users share few ratings;
+- the neighbors are chosen with ITR or IPWR, two similarity measures designed for sparse data,
+  where users share few ratings;
 - the rating is predicted as the expected value of the posterior instead of the most
   probable class.
 
@@ -21,14 +21,14 @@ ennbcf/data.py          reading u.data and the cross-validation splits
 ennbcf/similarity.py    PCC, ACos, ITR and IPWR (Step 2)
 ennbcf/model.py         priors, likelihoods, UB / IB / Hybrid posteriors, prediction rules
 ennbcf/evaluate.py      MAE and RMSE of every configuration on a set of ratings
-run_experiments.py      the five-fold experiment
+run_experiments.py      the five-fold cross-validation (Method validation section)
 make_tables.py          Tables 5 and 6 and the paired t-tests
 make_figure.py          Fig. 2 (RMSE over the K^User x K^Item grid)
 export_splits.py        how splits/ml100k_folds.csv was made
 splits/ml100k_folds.csv the exact folds used in the article
 tests/test_reference.py compares the matrix code with simple loops
 docs/                   the two diagrams shown in this README
-results/                the results reported in the article
+results/                the validation outputs reported in the article
 LICENSE                 MIT license
 ```
 
@@ -106,8 +106,8 @@ If the download fails, download `ml-100k.zip` on your computer and upload it wit
 
   ![Cross-validation splits](docs/splits.png)
 
-- In each fold, 10% of the training part is used for validation. K is chosen on validation
-  RMSE from {1, 2, 3, 5, 10, 20, 30, 40, 50, 75, 100, 150, all}: K^Item for UB, K^User for IB,
+- In each fold, 10% of the training part is used as a validation set. K is chosen on the
+  validation-set RMSE from {1, 2, 3, 5, 10, 20, 30, 40, 50, 75, 100, 150, all}: K^Item for UB, K^User for IB,
   and (K^User, K^Item) jointly for Hybrid. The model is then refitted on the whole training
   part and tested. K = all is the original NBCF.
 - Neighbors are the K most similar candidates (ties go to the lower index). A similarity that
@@ -115,6 +115,13 @@ If the download fails, download `ml-100k.zip` on your computer and upload it wit
 - ITR treats an unrated entry as 0 (Iftikhar et al., 2020). IPWR uses β = γ = 0.5
   (Ayub et al., 2019).
 - On a tie, the maximum posterior rule picks the lower rating.
+
+## Recommended settings
+
+As in the Parameter settings subsection of the article: use the Hybrid variant with ITR or
+IPWR, start from K^User = K^Item = 10, and tune both sizes on a validation set drawn from
+the training ratings, never on the test ratings. PCC and ACos need larger user
+neighborhoods, about 40–50 users.
 
 ## How to cite
 
