@@ -127,7 +127,7 @@ neighborhoods, about 40–50 users.
 
 If you use this code, please cite:
 
-N. Ifada, O. Aliansyah, D.P. Rahardika,  F.A. Mufarroha, A. Kurniawati, S. Wahyuni, D.A. Dewi, I.A. Siradjuddin, EN-NBCF: Expected-value neighborhood naïve Bayes collaborative filtering with
+N. Ifada, O. Aliansyah, D.P. Rahardika, F.A. Mufarroha, A. Kurniawati, S. Wahyuni, D.A. Dewi, I.A. Siradjuddin, EN-NBCF: Expected-value neighborhood naïve Bayes collaborative filtering with
 improved triangle and rating-preference similarity measures for rating prediction,
 MethodsX (submitted).
 
